@@ -1,0 +1,194 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+:root {
+  --VeryDarkGrayishBlue: hsl(217, 19%, 35%);
+  --DesaturatedDarkBlue: hsl(214, 17%, 51%);
+  --GrayishBlue: hsl(212, 23%, 69%);
+  --LightGrayishBlue: hsl(210, 46%, 95%);
+  --white: #fff;
+  --border-raduis: 0.5rem;
+  --shadow: 0.2rem 0.2rem 0.5rem rgba(0, 0, 0, 0.5);
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('../fonts/Manrope-VariableFont_wght.ttf');
+  font-weight: 500 700;
+}
+body {
+  background-color: var(--LightGrayishBlue);
+  font-family:  'Manrope','Courier New', Courier, monospace;
+}
+main {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(0.9rem, 1rem + 1vw, 3rem);
+  display: grid;
+  place-items: center;
+}
+main .card {
+  width: 60rem;
+  background: var(--white);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-radius: var(--border-raduis);
+  box-shadow: var(--shadow);
+}
+.card .img-card {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: var(--border-raduis) 0 0 var(--border-raduis);
+}
+.card .card-contcet {
+  width: 100%;
+  padding: clamp(0.8rem, 0.7rem + 1vw, 1.5rem);
+}
+.card .card-body .card-title {
+  font-size:clamp(1.3rem, 1.1rem + 1vw, 1.8rem);
+  color: var(--VeryDarkGrayishBlue);
+  margin: 1rem 0;
+  font-weight: 700;
+}
+.card .card-body .card-text {
+  margin: 1rem 0;
+  font-size: clamp(0.7rem, 0.8rem + 1vw, 1.5rem);
+  color: var(--GrayishBlue);
+}
+.card-body .card-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding: clamp(0.8rem, 0.7rem + 1vw, 1.5rem);
+}
+.card-footer .about-me {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+}
+.card-footer .about-me .avater {
+  width: 25%;
+  border-radius: 50%;
+}
+.card-footer .about-me .date {
+  color: var(--DesaturatedDarkBlue);
+}
+.share-contnaier{
+  border-radius:50% ;
+  background-color: var(--LightGrayishBlue);
+  color:var(--DesaturatedDarkBlue);
+  z-index: 900;
+  margin: 0 .5rem;
+
+  transition:all .5s;
+}
+.card-footer .share-icon {
+  padding: 1rem;
+  cursor: pointer;
+  transition: all .5s;
+}
+
+.share-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--VeryDarkGrayishBlue);
+  gap: 1.6rem;
+  padding: 0.7rem 2rem;
+  border-radius: var(--border-raduis);
+  color: var(--white);
+  cursor: pointer;
+  position: absolute;
+  left: 60%;
+  top: 0rem;
+  opacity: 0;
+  transform: scale(0.5) ;
+  transition: 0.5s;
+}
+.share-links .links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style: none;
+  gap: 2rem;
+}
+
+.share-links::after {
+  content: "";
+  width: 1px;
+  height: 1px;
+  border: 0.6rem solid;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border-color: var(--VeryDarkGrayishBlue) transparent transparent transparent;
+  transform: translateX(-50%);
+}
+.share-contnaier:hover{
+  background-color : var(--DesaturatedDarkBlue);
+  color:var(--white);
+}
+  .share-contnaier:hover + .share-links,
+  .share-links:hover {
+    transform: scale(1) ;
+    opacity: 1;
+    top: -2rem;
+    left:60%;
+    
+  }
+.share-links p{
+  text-transform:uppercase;
+  color: var(--GrayishBlue) ;
+  letter-spacing: .3rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media screen and (max-width: 48.5rem) {
+  main {
+    padding:4rem .5rem;
+    width: 100%;
+    min-height: auto;
+    overflow: hidden;
+  }
+  main .card {
+    width: 90%;
+    grid-template-columns: 1fr;
+  }
+  .card .img-card {
+    border-radius: var(--border-raduis) var(--border-raduis) 0 0;
+    object-fit: contain;
+  }
+  .share-links {
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 1rem;
+    opacity: 0;
+    border-radius: 0 0 var(--border-raduis) var(--border-raduis);
+  }
+  .share-links.active {
+    transform: scale(1);
+    top: 0;
+    opacity: 1;
+  }
+  .share-contnaier{
+    background-color:var(--GrayishBlue);
+    color:var(--white);
+  }
+  .card-footer .about-me.active {
+    opacity: 0;
+  }
+  .share-links::after {
+    display: none;
+  }
+}
